@@ -1,0 +1,52 @@
+{
+  "sha": "9ad6c09f67c2a2f5c15aea44cf824604e24cb338",
+  "browser": "158.0.8127.18",
+  "viewport": {
+    "width": 412,
+    "height": 823
+  },
+  "rows": [
+    {
+      "run": 1,
+      "route": "catalog",
+      "apiReadyMs": 368,
+      "cardMs": 396.2,
+      "gapMs": 28.2
+    },
+    {
+      "run": 1,
+      "route": "reservations",
+      "apiReadyMs": 345.1,
+      "cardMs": 386.2,
+      "gapMs": 41.1
+    },
+    {
+      "run": 2,
+      "route": "catalog",
+      "apiReadyMs": 363.9,
+      "cardMs": 399.9,
+      "gapMs": 36
+    },
+    {
+      "run": 2,
+      "route": "reservations",
+      "apiReadyMs": 364.6,
+      "cardMs": 400.5,
+      "gapMs": 35.9
+    },
+    {
+      "run": 3,
+      "route": "catalog",
+      "apiReadyMs": 361.6,
+      "cardMs": 386.8,
+      "gapMs": 25.2
+    },
+    {
+      "run": 3,
+      "route": "reservations",
+      "apiReadyMs": 354.4,
+      "cardMs": 394.1,
+      "gapMs": 39.7
+    }
+  ]
+}

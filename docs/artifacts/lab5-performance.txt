@@ -1,0 +1,133 @@
+Storage Controller | Lab 5 | local PostgreSQL | /version: 9ad6c09f67c2a2f5c15aea44cf824604e24cb338
+Latency in ms. Warm-up excluded. One row per operation per run.
+source clients run operation requests errors ok/s p50 p95 p99
+read 1 1 /products 200 0 89.7 3.2 5.6 6.6
+read 1 1 /reservations 200 0 89.7 4.2 7.0 7.6
+read 1 1 /reservations/:id 200 0 89.7 2.8 5.2 6.7
+read 1 2 /products 200 0 104.9 2.7 4.4 5.9
+read 1 2 /reservations 200 0 104.9 3.6 5.7 6.7
+read 1 2 /reservations/:id 200 0 104.9 2.3 4.5 6.4
+read 1 3 /products 200 0 109.9 2.5 4.6 5.4
+read 1 3 /reservations 200 0 109.9 3.4 5.6 6.3
+read 1 3 /reservations/:id 200 0 109.9 2.3 3.9 4.7
+read 10 1 /products 200 0 190.8 14.5 20.2 20.7
+read 10 1 /reservations 200 0 190.8 20.7 27.5 29.4
+read 10 1 /reservations/:id 200 0 190.8 16.2 21.7 25.2
+read 10 2 /products 200 0 174.8 16.0 21.0 22.8
+read 10 2 /reservations 200 0 174.8 22.4 29.4 32.5
+read 10 2 /reservations/:id 200 0 174.8 17.7 22.6 25.3
+read 10 3 /products 200 0 179.3 15.2 20.5 21.8
+read 10 3 /reservations 200 0 179.3 22.1 29.9 33.9
+read 10 3 /reservations/:id 200 0 179.3 17.2 25.2 28.9
+distributed-before 1 1 create 200 0 61.7 7.1 16.9 24.0
+distributed-before 1 1 cancel 200 0 61.7 5.6 13.4 24.7
+distributed-before 1 2 create 200 0 52.2 7.8 21.1 24.9
+distributed-before 1 2 cancel 200 0 52.2 6.7 16.8 24.6
+distributed-before 1 3 create 200 0 41.8 11.6 24.3 36.0
+distributed-before 1 3 cancel 200 0 41.8 8.2 22.8 24.3
+distributed-before 10 1 create 200 102 24.2 96.7 217.0 293.5
+distributed-before 10 1 cancel 98 29 17.1 28.2 190.9 199.4
+distributed-before 10 2 create 200 99 25.9 89.5 218.1 247.8
+distributed-before 10 2 cancel 101 21 20.5 60.4 195.5 370.1
+distributed-before 10 3 create 200 82 42 58.0 161.2 180.8
+distributed-before 10 3 cancel 118 27 32.4 23.2 136.9 184.0
+distributed-after 1 1 create 200 0 56.7 7.9 19.0 25.0
+distributed-after 1 1 cancel 200 0 56.7 5.8 15.0 22.1
+distributed-after 1 2 create 200 0 61 6.7 18.9 23.1
+distributed-after 1 2 cancel 200 0 61 5.2 18.2 23.3
+distributed-after 1 3 create 200 0 50.3 8.3 23.2 26.0
+distributed-after 1 3 cancel 200 0 50.3 6.5 22.1 25.5
+distributed-after 10 1 create 200 72 50.4 44.7 144.4 167.7
+distributed-after 10 1 cancel 128 15 44.5 12.8 133.3 152.9
+distributed-after 10 2 create 200 84 49.3 47.8 142.8 150.4
+distributed-after 10 2 cancel 116 12 44.2 12.1 127.0 133.3
+distributed-after 10 3 create 200 99 31.8 63.0 165.4 201.1
+distributed-after 10 3 cancel 101 19 25.8 22.5 163.7 183.7
+shared-before 1 1 create 200 0 70.7 6.3 16.9 20.3
+shared-before 1 1 cancel 200 0 70.7 5.2 11.8 21.2
+shared-before 1 2 create 200 0 66.8 5.9 19.9 22.2
+shared-before 1 2 cancel 200 0 66.8 4.8 17.6 25.4
+shared-before 1 3 create 200 0 78.1 5.5 19.9 24.0
+shared-before 1 3 cancel 200 0 78.1 4.5 16.5 21.9
+shared-before 10 1 create 200 86 34.4 66.0 177.9 205.5
+shared-before 10 1 cancel 114 19 28.7 28.4 160.4 191.8
+shared-before 10 2 create 200 78 43.6 33.9 168.0 183.7
+shared-before 10 2 cancel 122 21 36.1 14.1 130.8 164.5
+shared-before 10 3 create 200 58 49.8 46.3 174.8 265.4
+shared-before 10 3 cancel 142 26 40.7 9.1 131.2 142.7
+shared-after 1 1 create 200 0 47.5 10.5 24.5 27.1
+shared-after 1 1 cancel 200 0 47.5 6.7 22.2 26.0
+shared-after 1 2 create 200 0 40 11.9 27.0 40.6
+shared-after 1 2 cancel 200 0 40 9.5 22.5 28.8
+shared-after 1 3 create 200 0 57.9 7.6 19.8 22.9
+shared-after 1 3 cancel 200 0 57.9 5.4 17.6 27.6
+shared-after 10 1 create 200 65 51.4 24.5 150.2 184.0
+shared-after 10 1 cancel 135 12 46.8 8.2 136.3 151.0
+shared-after 10 2 create 200 59 60.2 20.4 135.3 151.5
+shared-after 10 2 cancel 141 18 52.5 9.3 132.9 150.1
+shared-after 10 3 create 200 49 59 39.3 139.8 151.9
+shared-after 10 3 cancel 151 20 51.2 8.9 135.1 197.3
+warehouse 1 1 active-list 200 0 112.8 8.4 11.5 14.7
+warehouse 1 2 active-list 200 0 114.4 8.1 12.8 15.5
+warehouse 1 3 active-list 200 0 129.9 7.1 10.8 13.4
+warehouse 1 1 issue 200 0 185.7 4.7 9.9 16.2
+warehouse 1 2 issue 200 0 175.3 4.5 14.3 20.7
+warehouse 1 3 issue 200 0 187.4 4.4 12.1 19.0
+
+CPU profiles: elapsed, process CPU, peak RSS; read repository share (sum of call times / sum of HTTP list times)
+Clients: 10; run: 1; latency in ms
+Run 1: 1473 ms, CPU 1874 ms, peak RSS 234 MiB, reports/profile/read-11172-1.cpuprofile
+│ 1       │ 'findByUserId'          │ 200   │ '12.7' │ '18.1' │ '19.1' │
+Repository share of total list latency: 45.0%
+Clients: 10; run: 2; latency in ms
+Run 2: 1252 ms, CPU 1421 ms, peak RSS 240.7 MiB, reports/profile/read-11172-2.cpuprofile
+│ 1       │ 'findByUserId'          │ 200   │ '12.8' │ '19.0' │ '25.3' │
+Repository share of total list latency: 51.7%
+Clients: 10; run: 3; latency in ms
+Run 3: 1210 ms, CPU 1484 ms, peak RSS 276.5 MiB, reports/profile/read-11172-3.cpuprofile
+│ 1       │ 'findByUserId'          │ 200   │ '12.2' │ '18.1' │ '22.0' │
+Repository share of total list latency: 51.2%
+Run 1: 3531 ms, CPU 2110 ms, peak RSS 160.4 MiB, reports/profile/write-distributed-1-20168-1.cpuprofile
+Run 2: 3281 ms, CPU 1922 ms, peak RSS 222.2 MiB, reports/profile/write-distributed-1-20168-2.cpuprofile
+Run 3: 3975 ms, CPU 2328 ms, peak RSS 248.8 MiB, reports/profile/write-distributed-1-20168-3.cpuprofile
+Run 1: 2540 ms, CPU 2406 ms, peak RSS 255.1 MiB, reports/profile/write-distributed-10-20168-1.cpuprofile
+Run 2: 2352 ms, CPU 2203 ms, peak RSS 286.9 MiB, reports/profile/write-distributed-10-20168-2.cpuprofile
+Run 3: 3176 ms, CPU 3172 ms, peak RSS 288.7 MiB, reports/profile/write-distributed-10-20168-3.cpuprofile
+
+HTTP traces: measured requests only (before/after extraction: 10 clients)
+write-attempts-before.json  requests=2138  status={200: 884, 201: 938, 500: 144, 503: 172}  retries=810
+write-attempts-after.json  requests=2105  status={200: 849, 201: 905, 503: 351}  retries=1142
+after-write-attempts-shared.json  requests=1027  status={200: 377, 201: 427, 503: 223}  retries=907
+after-write-attempts.json  requests=945  status={200: 299, 201: 345, 503: 301}  retries=1029
+before-write-attempts-shared.json  requests=978  status={200: 312, 201: 378, 503: 288}  retries=1007
+before-write-attempts.json  requests=917  status={200: 240, 201: 317, 503: 360}  retries=1173
+
+conflict-pairs.json | ordinary calls on different products
+create: 10 / 20 retried
+cancel: 10 / 20 retried
+SELECT "public"."Stock"."productId", "public"."Stock"."onHand", "public"."Stock"."reserved" FROM "public"."Stock" WHERE "public"."Stock"."productId" = $1 OFFSET $2
+[2, '0']
+Seq Scan on "Stock"  (cost=0.00..2.25 rows=1 width=12) (actual time=0.013..0.014 rows=1 loops=1)
+  Filter: ("productId" = 2)
+  Rows Removed by Filter: 99
+  Buffers: shared hit=1
+Planning Time: 0.031 ms
+Execution Time: 0.019 ms
+
+conflict-pairs-index.json | ordinary calls on different products
+create: 0 / 20 retried
+cancel: 10 / 20 retried
+SELECT "public"."Stock"."productId", "public"."Stock"."onHand", "public"."Stock"."reserved" FROM "public"."Stock" WHERE "public"."Stock"."productId" = $1 OFFSET $2
+[2, '0']
+Index Scan using "Stock_pkey" on "Stock"  (cost=0.14..8.16 rows=1 width=12) (actual time=0.007..0.008 rows=1 loops=1)
+  Index Cond: ("productId" = 2)
+  Buffers: shared hit=2
+Planning Time: 0.026 ms
+Execution Time: 0.013 ms
+
+Read profiles | samples on the Node main thread
+read-11172-1.cpuprofile idle= 47 total= 908
+read-11172-2.cpuprofile idle= 32 total= 766
+read-11172-3.cpuprofile idle= 29 total= 746
+
+Example before conflict handling: {"processId": "06b559d5-8ddf-4173-a102-14c488e1dd88", "round": "10/run 1", "operation": "create", "attempts": [{"attempt": 1, "action": "stop", "name": "DriverAdapterError", "code": null, "kind": "TransactionWriteConflict"}], "status": 500}

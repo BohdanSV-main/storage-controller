@@ -5,3 +5,4 @@ package-lock.json
 src/generated/prisma/
 **/*.md
 frontend/
+reports/lighthouse/*.html

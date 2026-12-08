@@ -8,5 +8,6 @@ coverage/
 /src/generated/prisma
 .stryker-tmp/
 reports/mutation/
+reports/profile/
 playwright-report/
 test-results/
