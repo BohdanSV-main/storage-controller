@@ -15,11 +15,13 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY package.json package-lock.json ./
+COPY packages/reservations/package.json ./packages/reservations/package.json
 RUN HUSKY=0 npm ci
 
 COPY prisma ./prisma
 COPY prisma7.config.ts tsconfig.json tsconfig.build.json ./
 COPY src ./src
+COPY packages/reservations ./packages/reservations
 COPY scripts/write-version.js ./scripts/write-version.js
 
 RUN DATABASE_URL=postgresql://build:build@localhost/build \

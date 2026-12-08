@@ -20,3 +20,10 @@ src/**/*.test.ts
 !frontend/vite.config.ts
 !frontend/src/
 !frontend/src/**
+
+!packages/
+!packages/reservations/
+!packages/reservations/package.json
+!packages/reservations/tsconfig.json
+!packages/reservations/src/
+!packages/reservations/src/**

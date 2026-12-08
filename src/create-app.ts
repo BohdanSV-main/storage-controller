@@ -16,6 +16,7 @@ import { registerCatalogRoutes } from './modules/catalog/catalog.routes.js';
 import { createReservationService } from './modules/reservations/reservation.service.js';
 import { registerReservationRoutes } from './modules/reservations/reservation.routes.js';
 import { createReservationReadService } from './modules/reservations/reservation-read.service.js';
+import type { ReservationReadRepo } from './modules/reservations/reservation-read.repository.js';
 import { registerReservationReadRoutes } from './modules/reservations/reservation-read.routes.js';
 
 async function createStorage(source: ServerConfig['dataSource']) {
@@ -37,7 +38,11 @@ async function createStorage(source: ServerConfig['dataSource']) {
   };
 }
 
-export async function createApp(sha: string, config: ServerConfig) {
+export async function createApp(
+  sha: string,
+  config: ServerConfig,
+  wrapReadRepo?: (repo: ReservationReadRepo) => ReservationReadRepo,
+) {
   const storage = await createStorage(config.dataSource);
   const app = buildApp(sha, config, {
     ...(storage.sessionStore && { sessionStore: storage.sessionStore }),
@@ -50,7 +55,10 @@ export async function createApp(sha: string, config: ServerConfig) {
   });
   const catalogService = createCatalogService(storage.catalogRepo);
   const reservationService = createReservationService(storage.reservationRepo);
-  const reservationReadService = createReservationReadService(storage.readRepo);
+  const readRepo = wrapReadRepo
+    ? wrapReadRepo(storage.readRepo)
+    : storage.readRepo;
+  const reservationReadService = createReservationReadService(readRepo);
 
   function registerRoutes(server: FastifyInstance) {
     registerAuthRoutes(server, authService);
