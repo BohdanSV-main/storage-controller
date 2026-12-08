@@ -81,6 +81,7 @@ Seed не змінює паролі наявних акаунтів.
 ```sh
 npm run db:test:prepare
 npm run test:prepare
+```
 
 ## Перевірки
 
@@ -91,6 +92,16 @@ npm run test:prepare
 - `npm run test:coverage`  покриття коду, включно з гілками.
 - `npm run test:e2e`  4 сценарії у Chromium; порти 3000 і 4173 мають бути вільні.
 - `npm run mutation` або `make mutation`  мутаційні перевірки сервісу резервування та числових меж.
+
+## Перевірка продуктивності
+
+У `.env.test` треба вказати БД `storage_controller_test`.
+Запусти `npm run build`, потім `npm run load:prepare`. Друга команда очищає тестову БД і створює сіди.
+- `make load` або `npm run load` перевіряє час відповіді каталогу та списку резервів під навантаженням.
+- `make profile` або `npm run profile` вимірює час CPU та використання пам’яті.
+- `npm run load:write -- --shared` перевіряє, що відбувається, коли кілька клієнтів одночасно резервують один товар.
+
+Результати: [аудиті продуктивності](docs/performance-audit.md).
 
 ## Документація
 

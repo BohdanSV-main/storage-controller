@@ -1,5 +1,19 @@
 import { Prisma } from '../../generated/prisma/client.js';
 
+function adapterKind(error: unknown) {
+  if (!(error instanceof Error) || error.name !== 'DriverAdapterError') return;
+  const cause = error.cause;
+  if (cause && typeof cause === 'object' && 'kind' in cause) return cause.kind;
+}
+
+export function isTxConflict(error: unknown): boolean {
+  return (
+    (error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === 'P2034') ||
+    adapterKind(error) === 'TransactionWriteConflict'
+  );
+}
+
 const unavailableCodes = new Set([
   'P1001', // Cannot reach the database.
   'P1002', // Connection timed out.
@@ -11,6 +25,7 @@ const unavailableCodes = new Set([
 ]);
 
 export function isDbUnavailable(error: unknown): boolean {
+  if (isTxConflict(error)) return true;
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
     if (error.code !== 'P2010') return unavailableCodes.has(error.code);
     error = error.meta?.driverAdapterError;
@@ -22,16 +37,13 @@ export function isDbUnavailable(error: unknown): boolean {
     );
   }
 
-  if (error instanceof Error && error.name === 'DriverAdapterError') {
-    const cause = error.cause;
-    if (cause && typeof cause === 'object' && 'kind' in cause) {
-      return [
-        'DatabaseNotReachable',
-        'ConnectionClosed',
-        'SocketTimeout',
-      ].includes(String(cause.kind));
-    }
-  }
+  const kind = adapterKind(error);
+  if (
+    kind === 'DatabaseNotReachable' ||
+    kind === 'ConnectionClosed' ||
+    kind === 'SocketTimeout'
+  )
+    return true;
 
   if (
     error instanceof Error &&

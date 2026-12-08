@@ -2,6 +2,8 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { beforeEach, expect, test, vi } from 'vitest';
 import { Prisma, type PrismaClient } from '../../generated/prisma/client.js';
 import { runSerializableTx } from './serializable-transaction.js';
+import Fastify from 'fastify';
+import { registerErrorHandler } from '../../plugins/error-handler.js';
 
 vi.mock('node:timers/promises', () => ({
   setTimeout: vi.fn().mockResolvedValue(undefined),
@@ -25,6 +27,38 @@ function setup() {
 
   return { db, tx, run };
 }
+
+function adapterConflict() {
+  return Object.assign(
+    new Error('TransactionWriteConflict', {
+      cause: { kind: 'TransactionWriteConflict' },
+    }),
+    { name: 'DriverAdapterError' },
+  );
+}
+
+test('retries an adapter write conflict', async () => {
+  const { db, tx, run } = setup();
+  tx.mockRejectedValueOnce(adapterConflict()).mockResolvedValue(7);
+  expect(await runSerializableTx(db, run)).toBe(7);
+  expect(tx).toHaveBeenCalledTimes(2);
+});
+
+test('returns 503 after three adapter write conflicts', async () => {
+  const { db, tx, run } = setup();
+  tx.mockRejectedValue(adapterConflict());
+  const app = Fastify();
+  registerErrorHandler(app);
+  app.post('/write', () => runSerializableTx(db, run));
+  try {
+    const res = await app.inject({ method: 'POST', url: '/write' });
+    expect(res.statusCode).toBe(503);
+    expect(res.json().error.code).toBe('SERVICE_UNAVAILABLE');
+    expect(tx).toHaveBeenCalledTimes(3);
+  } finally {
+    await app.close();
+  }
+});
 
 test('runs once on success', async () => {
   const { db, tx, run } = setup();

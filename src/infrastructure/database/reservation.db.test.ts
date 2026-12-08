@@ -1,3 +1,5 @@
+import { createMemoryReservationRepo } from '../memory/reservation.memory-repository.js';
+import { createMemoryStore } from '../memory/memory-store.js';
 import { randomUUID } from 'node:crypto';
 import { beforeEach, afterEach, afterAll, expect, test, vi } from 'vitest';
 import { withLog } from '../../log.js';
@@ -94,14 +96,67 @@ async function create(key = 'first') {
   return result.reservation;
 }
 
-test('retries return the same reservation and conflicting payload is rejected', async () => {
-  const reservation = await create();
-  expect(await repo.create(input())).toEqual({ kind: 'replayed', reservation });
-  expect(await repo.create({ ...input(), quantity: 1 })).toEqual({
-    kind: 'idempotency-conflict',
+test('both stores reserve, cancel and issue the last units exactly once', async () => {
+  const memory = createMemoryStore([
+    {
+      id: productId,
+      articleCode: 'KB',
+      name: 'Keyboard',
+      desc: '',
+      stock: { productId, onHand: 5, reserved: 0 },
+    },
+  ]);
+  const command = { ...input(), quantity: 5 };
+  for (const store of [createMemoryReservationRepo(memory), repo]) {
+    const created = await store.create(command);
+    if (created.kind !== 'created')
+      throw new Error('Expected a created reservation');
+    expect(await store.create(command)).toEqual({
+      kind: 'replayed',
+      reservation: created.reservation,
+    });
+    expect(await store.create({ ...command, quantity: 1 })).toEqual({
+      kind: 'idempotency-conflict',
+    });
+    expect(
+      await store.create({ ...command, idempotencyKey: 'second' }),
+    ).toEqual({ kind: 'insufficient-stock' });
+    const cancel = { userId, reservationId: created.reservation.id };
+    const closed = await store.cancel(cancel);
+    if (closed.kind !== 'cancelled') throw new Error('Expected cancellation');
+    expect(await store.cancel(cancel)).toEqual({
+      kind: 'replayed',
+      reservation: closed.reservation,
+    });
+    expect(await store.cancel({ ...cancel, userId: workerId })).toEqual({
+      kind: 'forbidden',
+    });
+    expect(
+      await store.issue({ reservationId: cancel.reservationId, workerId }),
+    ).toEqual({ kind: 'invalid-status' });
+    const next = await store.create({ ...command, idempotencyKey: 'second' });
+    if (next.kind !== 'created')
+      throw new Error('Expected another reservation');
+    const reservationId = next.reservation.id;
+    const issued = await store.issue({ reservationId, workerId });
+    if (issued.kind !== 'issued') throw new Error('Expected issuance');
+    expect(issued.reservation.issuedById).toBe(workerId);
+    expect(issued.reservation.closedAt).toBeInstanceOf(Date);
+    expect(await store.issue({ reservationId, workerId: userId })).toEqual({
+      kind: 'replayed',
+      reservation: issued.reservation,
+    });
+    expect(await store.cancel({ reservationId, userId })).toEqual({
+      kind: 'invalid-status',
+    });
+  }
+  expect(memory.reservations.size).toBe(2);
+  expect(memory.products.get(productId)?.stock).toMatchObject({
+    onHand: 0,
+    reserved: 0,
   });
-  expect(await stock()).toMatchObject({ onHand: 5, reserved: 3 });
-  expect(await db.reservation.count({ where: { productId } })).toBe(1);
+  expect(await stock()).toMatchObject({ onHand: 0, reserved: 0 });
+  expect(await db.reservation.count({ where: { productId } })).toBe(2);
 });
 
 test('cancel and issue update stock only once', async () => {

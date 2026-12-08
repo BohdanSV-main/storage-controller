@@ -7,7 +7,8 @@
   "coverageAnalysis": "off",
   "mutate": [
     "src/modules/reservations/reservation.service.ts",
-    "src/modules/reservations/reservation.limits.ts"
+    "packages/reservations/src/service.ts",
+    "packages/reservations/src/limits.ts"
   ],
   "reporters": ["clear-text", "html", "json"],
   "concurrency": 1

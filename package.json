@@ -7,16 +7,22 @@
   "type": "module",
   "scripts": {
     "test": "vitest run src --exclude \"**/*.db.test.ts\" --maxWorkers=1",
-    "build": "tsc -p tsconfig.build.json && node scripts/write-version.js",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "npm run build -w @komora/reservations && tsc -p tsconfig.build.json && node scripts/write-version.js",
+    "typecheck": "npm run build -w @komora/reservations && tsc -p tsconfig.json --noEmit",
     "start": "node --env-file=.env dist/index.js",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
-    "lint": "eslint src --max-warnings 0",
-    "lint:fix": "eslint src --fix --max-warnings 0",
+    "lint": "eslint src packages/reservations/src --max-warnings 0",
+    "lint:fix": "eslint src packages/reservations/src --fix --max-warnings 0",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build",
     "prepare": "husky",
     "db:generate": "prisma generate",
+    "load:prepare": "node scripts/load/prepare.js",
+    "load": "node scripts/load/run.js",
+    "load:write": "node scripts/load/run.js --write",
+    "load:warehouse": "node scripts/load/run.js --warehouse",
+    "load:pages": "node scripts/load/pages.js",
+    "profile": "node scripts/load/run.js --profile",
     "db:seed": "npm run db:generate && npm run build && node --env-file=.env dist/infrastructure/database/seed.js",
     "test:db": "node --env-file=.env.test node_modules/vitest/vitest.mjs run .db.test.ts --maxWorkers=1",
     "test:coverage": "npm run test -- --coverage",
@@ -52,6 +58,10 @@
     "dotenv": "^18.0.8",
     "fastify": "^5.12.5",
     "pg": "^8.23.1",
-    "pino": "^10.3.1"
-  }
+    "pino": "^10.3.1",
+    "@komora/reservations": "1.0.0"
+  },
+  "workspaces": [
+    "packages/reservations"
+  ]
 }
